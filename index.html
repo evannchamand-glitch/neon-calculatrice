@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Calculatrice Néon</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #0f2027, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.calculator {
+    background: #05050a;
+    border-radius: 25px;
+    padding: 20px;
+    width: 95vw;
+    max-width: 360px;
+    box-shadow:
+        0 0 20px #00fff7,
+        0 0 40px #7f00ff;
+}
+
+.display {
+    background: black;
+    color: #00fff7;
+    font-size: 2.5em;
+    padding: 20px;
+    text-align: right;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: inset 0 0 20px #00fff7;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    background: #0a0a14;
+    color: white;
+    font-size: 1.4em;
+    padding: 18px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow:
+        0 0 8px #00fff7,
+        0 0 15px #7f00ff;
+}
+
+button:active {
+    transform: scale(0.95);
+    box-shadow:
+        0 0 20px #ff00ff;
+}
+
+.operator {
+    color: #ff00ff;
+}
+
+.equal {
+    grid-column: span 2;
+    background: #00fff7;
+    color: black;
+    font-weight: bold;
+}
+
+.clear {
+    color: #ff004c;
+}
+
+.zero {
+    grid-column: span 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="append('/')">÷</button>
+        <button onclick="append('*')">×</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('.')">.</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="equal" onclick="calculate()">=</button>
+
+        <button class="zero" onclick="append('0')">0</button>
+    </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function append(value) {
+    if (display.innerText === "0") display.innerText = value;
+    else display.innerText += value;
+}
+
+function clearDisplay() {
+    display.innerText = "0";
+}
+
+function calculate() {
+    try {
+        display.innerText = eval(display.innerText);
+    } catch {
+        display.innerText = "ERREUR";
+    }
+}
+</script>
+
+</body>
+</html>
